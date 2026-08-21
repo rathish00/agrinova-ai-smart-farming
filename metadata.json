@@ -1,0 +1,10 @@
+{
+  "name": "AgriNova - AI Smart Farming & Agricultural Assistant",
+  "description": "All-in-one AI agricultural assistant featuring leaf disease diagnosis via computer vision, live weather & predictive soil moisture irrigation forecasting, crop yield & market price recommendations, and a geo-matched peer-to-peer machinery rental marketplace.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation",
+    "microphone"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

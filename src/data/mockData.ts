@@ -1,0 +1,408 @@
+import { MachineryListing, OutbreakAlert } from "../types/farming.ts";
+
+export interface LeafPreset {
+  id: string;
+  crop: string;
+  condition: string;
+  thumbnail: string;
+  sampleDescription: string;
+  defaultDataUrl: string;
+}
+
+// Preset diseased and healthy leaf samples (SVG based realistic high-contrast biological diagrams & imagery)
+export const LEAF_PRESETS: LeafPreset[] = [
+  {
+    id: "banana-sigatoka",
+    crop: "Banana (வாழை மரம்)",
+    condition: "Black Sigatoka Leaf Streak (Pseudocercospora fijiensis)",
+    thumbnail: "🍌",
+    sampleDescription: "Dark brown-black necrotic spindle-shaped streaks with yellow chlorotic margins running parallel to secondary veins.",
+    defaultDataUrl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect width='400' height='400' fill='%231e293b'/><path d='M180,30 Q290,100 310,250 Q280,370 190,390 Q120,350 110,220 Q120,90 180,30' fill='%234ade80'/><path d='M180,30 L190,390' stroke='%23166534' stroke-width='6'/><path d='M185,90 Q240,110 280,100' stroke='%23166534' stroke-width='2.5' fill='none'/><path d='M185,150 Q130,165 115,160' stroke='%23166534' stroke-width='2.5' fill='none'/><path d='M185,210 Q245,230 290,220' stroke='%23166534' stroke-width='2.5' fill='none'/><path d='M188,270 Q130,285 118,280' stroke='%23166534' stroke-width='2.5' fill='none'/><ellipse cx='230' cy='120' rx='35' ry='12' transform='rotate(15 230 120)' fill='%2378350f'/><ellipse cx='230' cy='120' rx='28' ry='7' transform='rotate(15 230 120)' fill='%231c1917'/><ellipse cx='140' cy='180' rx='25' ry='10' transform='rotate(-12 140 180)' fill='%23ca8a04'/><ellipse cx='140' cy='180' rx='18' ry='5' transform='rotate(-12 140 180)' fill='%231c1917'/><ellipse cx='245' cy='230' rx='42' ry='14' transform='rotate(10 245 230)' fill='%23ca8a04'/><ellipse cx='245' cy='230' rx='34' ry='8' transform='rotate(10 245 230)' fill='%231c1917'/><ellipse cx='145' cy='290' rx='30' ry='11' transform='rotate(-15 145 290)' fill='%2378350f'/><ellipse cx='145' cy='290' rx='22' ry='6' transform='rotate(-15 145 290)' fill='%231c1917'/><text x='15' y='380' fill='%23fef08a' font-family='sans-serif' font-weight='bold' font-size='13'>Banana: Black Sigatoka (Pseudocercospora)</text></svg>"
+  },
+  {
+    id: "curry-leaf-psyllid",
+    crop: "Curry Leaf (கருவேப்பிலை)",
+    condition: "Curry Leaf Psyllid & Leaf Spot (Diaphorina citri / Cercospora)",
+    thumbnail: "🍃",
+    sampleDescription: "Leaflet curling, sticky honeydew with black sooty mold and small circular necrotic spots with pale centers.",
+    defaultDataUrl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect width='400' height='400' fill='%231e293b'/><path d='M200,20 L200,380' stroke='%2314532d' stroke-width='4'/><path d='M200,60 Q260,30 280,60 Q260,90 200,60' fill='%2322c55e'/><path d='M200,90 Q140,60 120,90 Q140,120 200,90' fill='%2316a34a'/><path d='M200,130 Q270,100 295,130 Q270,165 200,130' fill='%2322c55e'/><circle cx='250' cy='125' r='8' fill='%23713f12'/><circle cx='250' cy='125' r='4' fill='%230f172a'/><path d='M200,175 Q130,145 105,175 Q130,210 200,175' fill='%23eab308'/><path d='M105,175 Q130,195 160,185' stroke='%230f172a' stroke-width='5' opacity='0.7'/><circle cx='140' cy='175' r='6' fill='%23451a03'/><path d='M200,225 Q275,195 300,230 Q275,265 200,225' fill='%2315803d'/><circle cx='260' cy='230' r='9' fill='%23713f12'/><circle cx='260' cy='230' r='5' fill='%230f172a'/><path d='M200,280 Q125,250 100,285 Q125,320 200,280' fill='%2316a34a'/><circle cx='140' cy='285' r='7' fill='%23713f12'/><path d='M200,330 Q260,305 280,335 Q260,365 200,330' fill='%2322c55e'/><text x='15' y='380' fill='%2386efac' font-family='sans-serif' font-weight='bold' font-size='13'>Curry Leaf: Psyllid & Cercospora Spot</text></svg>"
+  },
+  {
+    id: "banana-panama-wilt",
+    crop: "Banana (வாழை மரம்)",
+    condition: "Panama Wilt / Fusarium TR4 (Fusarium oxysporum)",
+    thumbnail: "🍌",
+    sampleDescription: "Progressive lower leaf yellowing starting from leaf margins, petiole buckling, and skirt of dead drooping leaves.",
+    defaultDataUrl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect width='400' height='400' fill='%231e293b'/><path d='M190,40 Q290,110 300,260 Q260,370 190,390 Q120,350 110,230 Q130,100 190,40' fill='%23eab308'/><path d='M190,40 L190,390' stroke='%23854d0e' stroke-width='6'/><path d='M270,160 Q295,240 280,320 Q240,360 210,380' fill='%2378350f' opacity='0.8'/><path d='M125,200 Q110,270 130,340' fill='%23451a03' opacity='0.7'/><path d='M190,120 Q240,135 275,130' stroke='%23713f12' stroke-width='3' fill='none'/><path d='M190,200 Q140,215 120,210' stroke='%23713f12' stroke-width='3' fill='none'/><text x='15' y='380' fill='%23fef08a' font-family='sans-serif' font-weight='bold' font-size='13'>Banana: Fusarium oxysporum (Panama Wilt)</text></svg>"
+  },
+  {
+    id: "curry-leaf-healthy",
+    crop: "Curry Leaf (கருவேப்பிலை)",
+    condition: "Healthy Organic Leaf (Rich Essential Oils & Chlorophyll)",
+    thumbnail: "🌿",
+    sampleDescription: "Lush dark green aromatic compound leaves, glossy cuticle, zero pest punctures or fungal sporulation.",
+    defaultDataUrl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect width='400' height='400' fill='%231e293b'/><path d='M200,20 L200,380' stroke='%2314532d' stroke-width='4'/><path d='M200,60 Q260,30 285,60 Q260,90 200,60' fill='%2315803d'/><path d='M200,90 Q135,60 115,90 Q135,120 200,90' fill='%2316a34a'/><path d='M200,130 Q275,100 300,130 Q275,165 200,130' fill='%2322c55e'/><path d='M200,175 Q125,145 100,175 Q125,210 200,175' fill='%2315803d'/><path d='M200,225 Q280,195 305,230 Q280,265 200,225' fill='%2316a34a'/><path d='M200,280 Q120,250 95,285 Q120,320 200,280' fill='%2322c55e'/><path d='M200,330 Q265,305 285,335 Q265,365 200,330' fill='%2315803d'/><text x='15' y='380' fill='%2386efac' font-family='sans-serif' font-weight='bold' font-size='13'>Curry Leaf: 100% Healthy (ஆரோக்கியமான தழை)</text></svg>"
+  },
+  {
+    id: "tomato-early-blight",
+    crop: "Tomato (தக்காளி)",
+    condition: "Early Blight (Alternaria solani)",
+    thumbnail: "🍅",
+    sampleDescription: "Concentric brown target-like rings with chlorotic yellow halos on lower leaves.",
+    defaultDataUrl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect width='400' height='400' fill='%232d3748'/><path d='M200,30 Q280,120 290,240 Q250,350 200,380 Q150,350 110,240 Q120,120 200,30' fill='%2338a169'/><path d='M200,30 L200,380' stroke='%2322543d' stroke-width='4'/><path d='M200,100 Q240,120 270,110' stroke='%2322543d' stroke-width='2' fill='none'/><path d='M200,160 Q150,180 130,170' stroke='%2322543d' stroke-width='2' fill='none'/><path d='M200,230 Q250,250 280,240' stroke='%2322543d' stroke-width='2' fill='none'/><circle cx='230' cy='180' r='26' fill='%23ecc94b' opacity='0.7'/><circle cx='230' cy='180' r='20' fill='%23744210'/><circle cx='230' cy='180' r='14' fill='%23442408'/><circle cx='230' cy='180' r='8' fill='%231a0e03'/><circle cx='150' cy='260' r='32' fill='%23ecc94b' opacity='0.7'/><circle cx='150' cy='260' r='24' fill='%23744210'/><circle cx='150' cy='260' r='16' fill='%23442408'/><circle cx='150' cy='260' r='8' fill='%231a0e03'/><circle cx='220' cy='300' r='18' fill='%23744210'/><text x='20' y='380' fill='%23e2e8f0' font-family='sans-serif' font-size='14'>Tomato: Alternaria solani (Early Blight)</text></svg>"
+  },
+  {
+    id: "corn-fall-armyworm",
+    crop: "Maize / Corn (மக்காச்சோளம்)",
+    condition: "Fall Armyworm Damage (Spodoptera frugiperda)",
+    thumbnail: "🌽",
+    sampleDescription: "Ragged window-pane holes, ragged leaf tears and frass deposits.",
+    defaultDataUrl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect width='400' height='400' fill='%232d3748'/><path d='M200,20 Q310,180 270,380 Q130,380 90,180 Z' fill='%232f855a'/><path d='M200,20 L200,380' stroke='%23276749' stroke-width='6'/><path d='M160,110 Q180,140 150,170 Q130,160 140,120' fill='%231a202c'/><path d='M220,200 Q260,210 240,260 Q210,250 220,200' fill='%231a202c'/><circle cx='170' cy='280' r='8' fill='%23d69e2e'/><circle cx='175' cy='290' r='6' fill='%23744210'/><circle cx='180' cy='285' r='5' fill='%23975a16'/><path d='M210,130 Q240,150 250,180' stroke='%23d69e2e' stroke-width='4' stroke-dasharray='4,4'/><text x='20' y='380' fill='%23e2e8f0' font-family='sans-serif' font-size='14'>Maize: Fall Armyworm Whorl Damage</text></svg>"
+  },
+  {
+    id: "rice-bacterial-blight",
+    crop: "Rice / Paddy (நெல்)",
+    condition: "Bacterial Leaf Blight (Xanthomonas oryzae)",
+    thumbnail: "🌾",
+    sampleDescription: "Water-soaked yellow-to-white wavy stripes starting from leaf tips.",
+    defaultDataUrl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect width='400' height='400' fill='%232d3748'/><path d='M200,10 Q240,180 220,390 Q180,390 160,180 Z' fill='%2338a169'/><path d='M190,10 Q230,120 225,230 Q215,180 190,10' fill='%23ecc94b'/><path d='M185,10 Q195,90 215,160' fill='%23dd6b20'/><path d='M195,10 L195,390' stroke='%2322543d' stroke-width='2'/><text x='20' y='380' fill='%23e2e8f0' font-family='sans-serif' font-size='14'>Rice: Xanthomonas oryzae (Bacterial Blight)</text></svg>"
+  },
+  {
+    id: "wheat-stripe-rust",
+    crop: "Wheat (கோதுமை)",
+    condition: "Stripe / Yellow Rust (Puccinia striiformis)",
+    thumbnail: "🌱",
+    sampleDescription: "Parallel rows of bright yellow-orange powdery pustules along leaf veins.",
+    defaultDataUrl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect width='400' height='400' fill='%232d3748'/><path d='M200,20 Q230,190 210,380 Q190,380 170,190 Z' fill='%232f855a'/><line x1='190' y1='60' x2='190' y2='340' stroke='%23dd6b20' stroke-width='4' stroke-dasharray='3,4'/><line x1='196' y1='80' x2='196' y2='360' stroke='%23ecc94b' stroke-width='3' stroke-dasharray='4,3'/><line x1='182' y1='100' x2='182' y2='320' stroke='%23d69e2e' stroke-width='3' stroke-dasharray='2,5'/><line x1='203' y1='110' x2='203' y2='300' stroke='%23dd6b20' stroke-width='3' stroke-dasharray='3,3'/><text x='20' y='380' fill='%23e2e8f0' font-family='sans-serif' font-size='14'>Wheat: Stripe Rust (Puccinia striiformis)</text></svg>"
+  },
+  {
+    id: "test-inconclusive",
+    crop: "Blurry / Inconclusive Specimen (தெளிவற்ற படம்)",
+    condition: "Low Confidence AI Test (<75% Threshold Trigger)",
+    thumbnail: "🌫️",
+    sampleDescription: "Severely blurred and low-lighting foliage where diagnostic confidence falls below the agronomic safety threshold.",
+    defaultDataUrl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect width='400' height='400' fill='%231e293b'/><circle cx='200' cy='200' r='120' fill='%23334155' filter='blur(15px)'/><path d='M150,150 Q250,180 220,280' stroke='%2364748b' stroke-width='16' filter='blur(10px)' fill='none'/><circle cx='180' cy='190' r='30' fill='%23eab308' filter='blur(12px)' opacity='0.5'/><text x='25' y='350' fill='%23cbd5e1' font-family='sans-serif' font-size='13'>Inconclusive / Out-of-Focus Test Specimen</text></svg>"
+  },
+  {
+    id: "test-non-plant",
+    crop: "Non-Plant / Blank Image (சோதனை)",
+    condition: "Test AI Validation (Should Reject Non-Plant Objects)",
+    thumbnail: "🚫",
+    sampleDescription: "Blank background / non-plant object to test AI rejection guardrails and validation error handling.",
+    defaultDataUrl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect width='400' height='400' fill='%231e293b'/><circle cx='200' cy='200' r='90' fill='%23334155'/><path d='M140 140 L260 260' stroke='%23ef4444' stroke-width='8' stroke-linecap='round'/><circle cx='200' cy='200' r='80' fill='none' stroke='%23ef4444' stroke-width='8'/><text x='25' y='350' fill='%2394a3b8' font-family='sans-serif' font-size='14'>Non-Plant Test Image (No Leaf)</text></svg>"
+  }
+];
+
+export const MACHINERY_CATALOG: MachineryListing[] = [
+  {
+    id: "mach-01",
+    name: "John Deere 5075E 4WD Utility Tractor",
+    category: "Tractor",
+    model: "5075E Heavy Duty (75 HP)",
+    hpOrCapacity: "75 HP Turbocharged Diesel",
+    ownerName: "Marcus Vance",
+    ownerPhone: "+1 (555) 382-9014",
+    distanceKm: 3.4,
+    locationArea: "Pine Ridge Valley (North Sector)",
+    hourlyRate: 38,
+    dailyRate: 260,
+    perAcreRate: 22,
+    currency: "$",
+    rating: 4.9,
+    reviewCount: 42,
+    verifiedOwner: true,
+    withOperator: true,
+    fuelIncluded: false,
+    availableNow: true,
+    specs: ["4WD with Power Steering", "Dual Clutch 12F/12R SyncShuttle", "540/540E RPM PTO", "Category 2 3-Point Hitch"],
+    imageUrl: "https://images.unsplash.com/photo-1592861956120-e524fc739696?auto=format&fit=crop&w=800&q=80",
+    description: "Well-maintained 75HP tractor ideal for deep plowing, heavy discing, rotary tilling, and heavy trailer haulage. Operator Marcus has 15+ years farming experience."
+  },
+  {
+    id: "mach-02",
+    name: "DJI Agras T40 Precision Spray Drone Fleet",
+    category: "Drone Sprayer",
+    model: "Agras T40 + RTK Centimeter Base",
+    hpOrCapacity: "40 kg Spray / 50 kg Spreading Tank",
+    ownerName: "AeroAg Precision Solutions (Elena Gomez)",
+    ownerPhone: "+1 (555) 749-1128",
+    distanceKm: 5.8,
+    locationArea: "Green Valley Agro Hub",
+    hourlyRate: 65,
+    dailyRate: 420,
+    perAcreRate: 14,
+    currency: "$",
+    rating: 5.0,
+    reviewCount: 68,
+    verifiedOwner: true,
+    withOperator: true,
+    fuelIncluded: true,
+    availableNow: true,
+    specs: ["Covers up to 50 acres per hour", "Centimeter-level RTK terrain follow", "Dual atomized centrifugal spray nozzles", "Zero soil compaction footprint"],
+    imageUrl: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80",
+    description: "Certified FAA/Agri commercial drone pilot. Sprays fungicides, bio-stimulants, and liquid foliar fertilizers at ultra-low volume with zero wheel rut damage to wet crops."
+  },
+  {
+    id: "mach-03",
+    name: "Claas Dominator 130 Multicrop Harvester",
+    category: "Harvester",
+    model: "Dominator 130 with Paddy/Grain Drum",
+    hpOrCapacity: "120 HP with 3.2m Cutter Bar",
+    ownerName: "Gurcharan Singh",
+    ownerPhone: "+1 (555) 890-4421",
+    distanceKm: 8.2,
+    locationArea: "Riverdale Basin",
+    hourlyRate: 85,
+    dailyRate: 580,
+    perAcreRate: 45,
+    currency: "$",
+    rating: 4.8,
+    reviewCount: 31,
+    verifiedOwner: true,
+    withOperator: true,
+    fuelIncluded: false,
+    availableNow: true,
+    specs: ["Grain loss < 1.2%", "3500L Grain Tank with high-speed unloader", "Straw chopper attachment included", "Suitable for Wheat, Paddy, Soybean, Mustard"],
+    imageUrl: "https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=800&q=80",
+    description: "Clean harvesting with minimal grain breakage. Includes experienced driver and grain collection coordinator."
+  },
+  {
+    id: "mach-04",
+    name: "Spectra Laser Guided Land Leveler Unit",
+    category: "Land Leveler",
+    model: "Spectra Precision Dual Slope Transmitter",
+    hpOrCapacity: "7-8 Feet Heavy Alloy Blade",
+    ownerName: "David Thornton",
+    ownerPhone: "+1 (555) 621-9980",
+    distanceKm: 11.5,
+    locationArea: "Highland Agro District",
+    hourlyRate: 32,
+    dailyRate: 210,
+    perAcreRate: 18,
+    currency: "$",
+    rating: 4.9,
+    reviewCount: 24,
+    verifiedOwner: true,
+    withOperator: false,
+    fuelIncluded: false,
+    availableNow: false,
+    specs: ["Saves 25-35% irrigation water", "Uniform seed germination gradient", "Automatic hydraulic mast control", "Includes transmitter tripod & receiver"],
+    imageUrl: "https://images.unsplash.com/photo-1595838728448-43d92f58e469?auto=format&fit=crop&w=800&q=80",
+    description: "Essential precision land leveler before sowing paddy, wheat, or cotton to ensure zero water ponding and uniform fertilizer distribution."
+  },
+  {
+    id: "mach-05",
+    name: "Shaktiman 7ft Multi-Speed Rotavator",
+    category: "Tillage/Rotavator",
+    model: "Rotovator Champion 210",
+    hpOrCapacity: "Requires 45-65 HP Tractor PTO",
+    ownerName: "Sarah Jenkins",
+    ownerPhone: "+1 (555) 431-7782",
+    distanceKm: 4.1,
+    locationArea: "Willow Creek Farmlands",
+    hourlyRate: 18,
+    dailyRate: 110,
+    perAcreRate: 12,
+    currency: "$",
+    rating: 4.7,
+    reviewCount: 19,
+    verifiedOwner: true,
+    withOperator: false,
+    fuelIncluded: false,
+    availableNow: true,
+    specs: ["Boron steel L-type blades (54 blades)", "Heavy duty side gear drive in oil bath", "Adjustable depth skids up to 8 inches", "PTO shaft with shear bolt safety"],
+    imageUrl: "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&w=800&q=80",
+    description: "Crushes tough crop stubble and prepares seedbeds in a single pass. Boron blades freshly sharpened."
+  },
+  {
+    id: "mach-06",
+    name: "Maschio Gaspardo Pneumatic Precision Planter",
+    category: "Seeder/Transplanter",
+    model: "MTE 6-Row Vacuum Planter",
+    hpOrCapacity: "6-Row with Micro-granular Fertilizer Box",
+    ownerName: "Arthur King",
+    ownerPhone: "+1 (555) 912-3340",
+    distanceKm: 14.0,
+    locationArea: "Oakwood Agritech Center",
+    hourlyRate: 45,
+    dailyRate: 310,
+    perAcreRate: 20,
+    currency: "$",
+    rating: 5.0,
+    reviewCount: 15,
+    verifiedOwner: true,
+    withOperator: true,
+    fuelIncluded: false,
+    availableNow: true,
+    specs: ["Exact singulation with zero doubles/skips", "Simultaneous micro-fertilizer band placement", "Adjustable row spacing (45cm to 75cm)", "Suitable for Corn, Sunflower, Cotton, Soya"],
+    imageUrl: "https://images.unsplash.com/photo-1594771804886-a933bb2d609b?auto=format&fit=crop&w=800&q=80",
+    description: "High speed precision planting guarantees 98%+ uniform emergence and optimal plant population per hectare."
+  }
+];
+
+export const REGIONAL_OUTBREAK_ALERTS: OutbreakAlert[] = [
+  {
+    id: "alert-01",
+    pestName: "Banana Panama Wilt / Fusarium TR4 (வாழை வாடல் நோய்)",
+    affectedCrops: ["Banana (Grand Naine, Robusta, Rasthali, Nendran)"],
+    severity: "High Alert",
+    distanceRadiusKm: 6.2,
+    detectedDate: "Aug 21, 2026",
+    quarantineZone: "Cauvery Delta & Western Agro Corridor",
+    preventiveAction: "Drench root zones with Trichoderma viride / Pseudomonas fluorescens (20g/L). Disinfect machetes and suckers with 2% sodium hypochlorite."
+  },
+  {
+    id: "alert-02",
+    pestName: "Asian Citrus Psyllid & Leaf Spot (கருவேப்பிலை இலைப்பேன்)",
+    affectedCrops: ["Curry Leaf (Murraya koenigii)", "Citrus / Lime"],
+    severity: "High Alert",
+    distanceRadiusKm: 9.5,
+    detectedDate: "Aug 20, 2026",
+    quarantineZone: "Semi-Arid Horticultural Belt",
+    preventiveAction: "Foliar spray with 5% Neem Seed Kernel Extract (NSKE) or Fish Amino Acid. Prune affected shoot tips to stimulate healthy secondary flushes."
+  },
+  {
+    id: "alert-03",
+    pestName: "Fall Armyworm (Spodoptera frugiperda)",
+    affectedCrops: ["Maize", "Sweet Corn", "Sorghum"],
+    severity: "Moderate Warning",
+    distanceRadiusKm: 14.8,
+    detectedDate: "Aug 19, 2026",
+    quarantineZone: "Eastern River Valley Sector 4",
+    preventiveAction: "Install pheromone traps immediately. Inspect central leaf whorls for frass and apply Chlorantraniliprole 18.5% SC or Bio-Bt at 1st instar."
+  },
+  {
+    id: "alert-04",
+    pestName: "Yellow Rust / Stripe Rust Spore Cloud",
+    affectedCrops: ["Wheat", "Barley"],
+    severity: "Moderate Warning",
+    distanceRadiusKm: 28.0,
+    detectedDate: "Aug 18, 2026",
+    quarantineZone: "Highland Foothills Northern Basin",
+    preventiveAction: "Morning dew index is elevated. Scout flag leaves daily for yellow linear pustules; prepare prophylactic Propiconazole 25 EC spray."
+  }
+];
+
+// Multilingual dictionaries for rural farmer accessibility
+export const TRANSLATIONS: Record<string, Record<string, string>> = {
+  en: {
+    appTitle: "AgriNova",
+    tagline: "AI Precision Farming & Agricultural Assistant",
+    leafDoctor: "Leaf Doctor AI",
+    smartIrrigation: "Soil Moisture & Irrigation",
+    cropAdvisor: "Crop & Market Advisor",
+    machinery: "Equipment Marketplace",
+    fieldLog: "Farm Logbook & Radar",
+    agronomistChat: "AI Agronomist",
+    diagnoseNow: "Diagnose Plant Health",
+    uploadPhoto: "Upload or Snap Leaf Photo",
+    takePhoto: "Open Live Camera",
+    orPickPreset: "Or test with real clinical diseased leaf samples:",
+    analyzing: "Running Computer Vision Pathogen Analysis...",
+    soilMoistureStatus: "Soil Moisture Telemetry",
+    optimalWindow: "Optimal Irrigation Window",
+    rentEquipment: "Rent Neighbor Equipment",
+    listEquipment: "List My Heavy Machinery",
+    askDoctor: "Consult Dr. Agronova"
+  },
+  ta: {
+    appTitle: "அக்ரிநோவா (AgriNova)",
+    tagline: "செயற்கை நுண்ணறிவு துல்லிய வேளாண் மற்றும் பயிர் பாதுகாப்பு உதவியாளர்",
+    leafDoctor: "இலை மருத்துவர் AI",
+    smartIrrigation: "மண் ஈரப்பதம் & பாசனம்",
+    cropAdvisor: "பயிர் தேர்வு & சந்தை விலை",
+    machinery: "விவசாயக் கருவிகள் சந்தை",
+    fieldLog: "பண்ணை நாட்குறிப்பு & ரேடார்",
+    agronomistChat: "வேளாண் ஆலோசகர் AI",
+    diagnoseNow: "பயிர் ஆரோக்கியத்தை சோதிக்கவும்",
+    uploadPhoto: "இலை புகைப்படத்தைப் பதிவேற்றவும்",
+    takePhoto: "நேரடி கேமராவைத் திறக்கவும்",
+    orPickPreset: "அல்லது மாதிரி இலைகளைக் கொண்டு சோதிக்கவும்:",
+    analyzing: "AI கணினி பார்வை மூலம் நோய் பகுப்பாய்வு செய்யப்படுகிறது...",
+    soilMoistureStatus: "மண் ஈரப்பதம் அளவீடு",
+    optimalWindow: "பாசனத்திற்கான சிறந்த நேரம்",
+    rentEquipment: "அருகிலுள்ள டிராக்டர் & இயந்திரங்களை வாடகைக்கு எடுக்கவும்",
+    listEquipment: "எனது இயந்திரத்தை வாடகைக்கு விடவும்",
+    askDoctor: "டாக்டர் அக்ரிநோவாவிடம் கேட்கவும்"
+  },
+  es: {
+    appTitle: "AgriNova",
+    tagline: "Asistente Agrícola y Agricultura de Precisión con IA",
+    leafDoctor: "Doctor de Hojas IA",
+    smartIrrigation: "Humedad y Riego Inteligente",
+    cropAdvisor: "Cultivos y Mercado",
+    machinery: "Mercado de Maquinaria",
+    fieldLog: "Cuaderno y Radar de Plagas",
+    agronomistChat: "Agrónomo IA",
+    diagnoseNow: "Diagnosticar Salud de Planta",
+    uploadPhoto: "Subir o Tomar Foto de Hoja",
+    takePhoto: "Abrir Cámara en Vivo",
+    orPickPreset: "O pruebe con muestras clínicas de hojas enfermas:",
+    analyzing: "Analizando Patógenos con Visión Artificial...",
+    soilMoistureStatus: "Telemetría de Humedad del Suelo",
+    optimalWindow: "Ventana Óptima de Riego",
+    rentEquipment: "Alquilar Maquinaria Vecina",
+    listEquipment: "Publicar Mi Maquinaria",
+    askDoctor: "Consultar al Dr. Agronova"
+  },
+  hi: {
+    appTitle: "एग्रीनोवा (AgriNova)",
+    tagline: "एआई स्मार्ट कृषि एवं फसल सुरक्षा सहायक",
+    leafDoctor: "पत्ता डॉक्टर (रोग पहचान)",
+    smartIrrigation: "मिट्टी नमी एवं सिंचाई",
+    cropAdvisor: "फसल चयन एवं मंडी भाव",
+    machinery: "कृषि उपकरण किराया",
+    fieldLog: "खेत डायरी एवं कीट रडार",
+    agronomistChat: "कृषि वैज्ञानिक चैट",
+    diagnoseNow: "पौधे का स्वास्थ्य जांचें",
+    uploadPhoto: "पत्ते का फोटो अपलोड करें",
+    takePhoto: "कैमरा चालू करें",
+    orPickPreset: "या रोगग्रस्त पत्तों के नमूनों से तुरंत परीक्षण करें:",
+    analyzing: "एआई विजन मॉडल द्वारा रोग की जांच जारी...",
+    soilMoistureStatus: "मिट्टी नमी स्तर",
+    optimalWindow: "सिंचाई का सर्वोत्तम समय",
+    rentEquipment: "आसपास से ट्रैक्टर व मशीनें किराए पर लें",
+    listEquipment: "अपनी मशीन किराए पर लगाएं",
+    askDoctor: "कृषि विशेषज्ञ से पूछें"
+  },
+  pb: {
+    appTitle: "ਐਗਰੀਨੋਵਾ (AgriNova)",
+    tagline: "ਏਆਈ ਸਮਾਰਟ ਖੇਤੀਬਾੜੀ ਅਤੇ ਫਸਲ ਸਲਾਹਕਾਰ",
+    leafDoctor: "ਪੱਤਾ ਰੋਗ ਪਛਾਣ",
+    smartIrrigation: "ਮਿੱਟੀ ਨਮੀ ਅਤੇ ਸਿੰਚਾਈ",
+    cropAdvisor: "ਫਸਲ ਤੇ ਮੰਡੀ ਭਾਅ",
+    machinery: "ਸੰਦ ਅਤੇ ਟਰੈਕਟਰ ਕਿਰਾਏ 'ਤੇ",
+    fieldLog: "ਖੇਤ ਡਾਇਰੀ",
+    agronomistChat: "ਖੇਤੀ ਮਾਹਰ ਨਾਲ ਗੱਲਬਾਤ",
+    diagnoseNow: "ਫਸਲ ਦੀ ਸਿਹਤ ਜਾਂਚੋ",
+    uploadPhoto: "ਪੱਤੇ ਦੀ ਫੋਟੋ ਲਗਾਓ",
+    takePhoto: "ਕੈਮਰਾ ਖੋਲ੍ਹੋ",
+    orPickPreset: "ਜਾਂ ਬਿਮਾਰ ਪੱਤਿਆਂ ਦੇ ਨਮੂਨੇ ਪਰਖੋ:",
+    analyzing: "ਕੰਪਿਊਟਰ ਵਿਜ਼ਨ ਨਾਲ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ...",
+    soilMoistureStatus: "ਮਿੱਟੀ ਵਿੱਚ ਨਮੀ",
+    optimalWindow: "ਸਿੰਚਾਈ ਦਾ ਸਹੀ ਸਮਾਂ",
+    rentEquipment: "ਮਸ਼ੀਨਰੀ ਕਿਰਾਏ 'ਤੇ ਲਵੋ",
+    listEquipment: "ਆਪਣੀ ਮਸ਼ੀਨ ਦਰਜ ਕਰੋ",
+    askDoctor: "ਡਾ. ਐਗਰੋਨੋਵਾ ਨੂੰ ਪੁੱਛੋ"
+  },
+  sw: {
+    appTitle: "AgriNova",
+    tagline: "Msaidizi wa Kilimo Bora na Utabiri wa AI",
+    leafDoctor: "Daktari wa Majani AI",
+    smartIrrigation: "Unyevu wa Udongo na Umwagiliaji",
+    cropAdvisor: "Mazao na Bei za Soko",
+    machinery: "Ukodishaji wa Mashine",
+    fieldLog: "Shajara ya Shamba na Rada ya Wadudu",
+    agronomistChat: "Mtaalamu wa Kilimo AI",
+    diagnoseNow: "Chunguza Afya ya Mmea",
+    uploadPhoto: "Pakia Picha ya Jani",
+    takePhoto: "Fungua Kamera",
+    orPickPreset: "Au jaribu sampuli za magonjwa ya mimea:",
+    analyzing: "AI Inachambua Magonjwa ya Mimea...",
+    soilMoistureStatus: "Hali ya Unyevu wa Udongo",
+    optimalWindow: "Wakati Bora wa Kumwagilia",
+    rentEquipment: "Kodi Mashine kutoka kwa Majirani",
+    listEquipment: "Orodhesha Mashine Yako",
+    askDoctor: "Uliza Dkt. Agronova"
+  }
+};
